@@ -37,7 +37,8 @@
     <p>
         Last updated on: {{ update_time }}.
         {% if not private_preview %}<a href="./index.html">中文</a>
-        <a href="./index-en.html">English</a>{% endif %}
+        <a href="./index-en.html">English</a>{% if alternate_english %}
+        <a href="{{ alternate_english.href }}">{{ alternate_english.label }}</a>{% endif %}{% endif %}
     </p>
 </footer>
 <script src="assets/scripts.js?v={{ asset_version }}"></script>

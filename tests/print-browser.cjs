@@ -13,7 +13,7 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
     args: ['--no-sandbox']
   });
   try {
-    for (const name of ['index.html', 'index-en.html', 'print.html', 'print-en.html']) {
+    for (const name of require('../lib/public-resume.cjs').publicPages) {
       const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } });
       // External portraits/analytics are not prerequisites for rendering a resume.
       await page.route(/^https?:/, route => route.abort());
@@ -22,7 +22,16 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
       await page.goto(pathToFileURL(path.resolve('dist', name)).href);
       const projectCount = await page.locator('.project-item').count();
       assert.ok(projectCount >= 2);
-      assert.equal(await page.locator('.project-item h4').filter({ hasText: 'WritingHelper' }).count(), 1);
+      const tailored = ['index-en.html', 'print-en.html'].includes(name);
+      assert.equal(await page.locator('.project-item h4').filter({ hasText: 'WritingHelper' }).count(), tailored ? 0 : 1);
+      if (name === 'index-en.html') {
+        assert.match(await page.locator('.profile-role').innerText(), /AI Application Engineer/);
+        await page.getByRole('link', { name: 'General English résumé', exact: true }).click();
+        assert.match(page.url(), /index-en-general\.html$/);
+        assert.match(await page.locator('.profile-role').innerText(), /Agent Architect/);
+        await page.getByRole('link', { name: 'AI Application Engineer résumé', exact: true }).click();
+        assert.match(page.url(), /index-en\.html$/);
+      }
       if (name.startsWith('print')) {
         await page.emulateMedia({ media: 'print' });
         const style = await page.locator('.exp p').first().evaluate(el => ({
@@ -54,7 +63,7 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
         }
         assert.ok(pdfText.includes('BigTable'), 'The final skill must not be clipped');
         const count = Number(info.match(/Pages:\s*(\d+)/)[1]);
-        assert.ok(count >= 2, 'Full resume should paginate rather than shrink');
+        assert.ok(count >= (tailored ? 1 : 2), 'Full resume should paginate rather than shrink');
         await page.screenshot({ path: path.join(out, name + '.png'), fullPage: true });
         console.log(name + ': ' + count + ' A4 pages; all ' + projectCount + ' projects and final skill retained; 10.5pt body');
         // A longer resume must remain printable beyond the original page count.

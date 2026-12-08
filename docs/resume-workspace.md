@@ -125,13 +125,13 @@ npm run resume -- inspect demo-backend-en
 
 ## 发布边界
 
-`npm run build` 仅从仓库默认 YAML 生成 `dist/index.html`、`print.html`、`index-en.html`、`print-en.html`，不读取 `RESUME_WORKSPACE`。构建会清理旧 dist，并生成公开资产清单。`publish.ts` 在联网前验证清单哈希、必需页面和路径白名单；出现额外文件或篡改会失败。
+`npm run build` 不读取 `RESUME_WORKSPACE`。中文仍使用默认 YAML；英文默认页使用受版本管理的 `profiles/en-ai-application.json`，只含公开简介和项目选材，复用 `data-en.yaml` 的原始资料。原通用英文版保留在 `index-en-general.html`（打印 `print-en-general.html`），两个英文版本可互切。构建会清理旧 dist，并生成公开资产清单。`publish.ts` 在联网前验证清单哈希、必需页面和路径白名单；出现额外文件或篡改会失败。
 
 `npm run publish` 会重新构建并强制推送 gh-pages，仍须由你主动执行。岗位版本可直接提交到仓库，但本命令不会自动将其加入 Pages。`noindex` 不是权限控制；工作台不会自动进入 Pages 部署；提交到公开仓库的文件仍可通过 GitHub 访问。`npm start` 热更新会使发布清单过期，直接运行 publish.ts 会拒绝；通过正式 publish 命令重新构建即可。
 
 ## 迁移、备份与回退
 
-- 原 YAML 只增加稳定项目 ID，默认输出内容、4 个入口和样式保持兼容。不必一次迁移旧档案。
+- 原 YAML 只增加稳定项目 ID，原有 4 个入口保持兼容，公开英文版可在默认与通用之间切换。不必一次迁移旧档案。
 - 日常 build/start 不再隐式复制日期档案；历史 archive 保留只读。新投递用显式 snapshot。
 - 不要复制模板重复维护；所有版本复用 `resume-content.html`。
 - 本地编辑的私有 JSON 属于受信任输入：不要导入来源不明的脚本/HTML；CLI不是多用户服务。

@@ -1,0 +1,21 @@
+{
+  "updatedOn": "2026.12.08",
+  "projectIds": [
+    "insurance-quick-check",
+    "dabao",
+    "mcp-toolchain",
+    "finance-data",
+    "rag-knowledge",
+    "mcpadvisor"
+  ],
+  "overrides": {
+    "apply_to_position": "AI Application Engineer",
+    "description": "Software engineer with 5+ years across production AI applications and commerce data systems. At Ant Group, led cross-functional delivery of a customer-facing insurance agent serving 8M monthly active users. Experience in evaluation pipelines, agent tool integration, and supplier-facing finance workflows.",
+    "project:insurance-quick-check": "Led the production architecture for insurance search and chatbot workflows, partnering with application, algorithm, search, and frontend teams. Designed runtime, executor, and session-pool boundaries for a service handling approximately 2,000 requests per minute at peak.\n\nTurned policy documents, OCR, and product facts into reusable context. Supported 20,000 products and 100,000+ generation tasks with long-running scheduling, retries, and quality checks. Built a rolling evaluation on 200+ samples covering completeness, faithfulness, reasoning quality, and compliance.",
+    "project:dabao": "Dotted-line technical lead for the department’s Super Harness, coordinating three engineers. Connected production issue discovery and trace analysis to repair, sandbox validation, release gates, and monitoring. Used by Ant Xiaobao and Insurance Quick Check; identifies about 200 issues weekly, with 70% AI participation in issue resolution.",
+    "project:mcp-toolchain": "Led MCPBridge and a domain Model Context Protocol server, adapting 100+ HTTP/HSF services for agent access to business data, rules, search, and analytics. Designed tool schemas, discovery, argument handling, and error feedback.",
+    "project:finance-data": "Led integration of settlement, billing, and supplier invoicing across 10+ billing scenarios and tens of billions of records using MaxCompute, PostgreSQL, and BigTable. Created a domain-specific language for billing and accounting rules, reducing development cycles to one week.",
+    "project:rag-knowledge": "Built merchant and operator knowledge pipelines for pre- and post-sales Q&A, combining retrieval, LLM reranking, and feedback from unanswered queries.",
+    "project:mcpadvisor": "Built an open-source tool for natural-language discovery and selection of MCP servers. Led the team that placed second at the 2025 OceanBase AI Hackathon."
+  }
+}

@@ -59,17 +59,15 @@ gulp.task('styles', () => {
 
 gulp.task('html', async () => {
   const nunjucks = require('nunjucks');
-  const { catalog } = require('./lib/resume.cjs');
+  const { publicViews } = require('./lib/public-resume.cjs');
   const env = nunjucks.configure('template', { autoescape: true });
   const assetVersion = crypto.createHash('sha256').update(Buffer.concat([
     fs.readFileSync('dist/assets/styles.css'), fs.readFileSync('dist/assets/scripts.js')
   ])).digest('hex').slice(0, 12);
-  for (const locale of ['zh', 'en']) {
-    const data = catalog(locale).data;
-    data.asset_version = assetVersion;
-    for (const page of locale === 'zh' ? ['index.html', 'print.html'] : ['index-en.html', 'print-en.html']) {
-      fs.writeFileSync(path.join('dist', page), env.render(page, data));
-    }
+  for (const { pages, templates, data } of publicViews()) {
+    pages.forEach((page, i) => {
+      fs.writeFileSync(path.join('dist', page), env.render(templates[i], { ...data, asset_version: assetVersion }));
+    });
   }
 })
 
@@ -96,7 +94,7 @@ gulp.task('watch', () => {
   const watchTargets = [
     { path: paths.scripts, task: 'scripts' },
     { path: paths.styles, task: 'styles' },
-    { path: ['template/*.html', chineseDataPath,englighDataPath], task: 'html' },
+    { path: ['template/*.html', 'profiles/*.json', chineseDataPath,englighDataPath], task: 'html' },
     { path: 'src/assets/images/**/*', task: 'images' },
     { path: ["dist/*.html", "dist/assets/*.*"], task: null }
   ];
