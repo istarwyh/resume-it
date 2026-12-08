@@ -362,3 +362,35 @@ svg
     transform scale(1)
   100%
     transform scale(1)
+
+// The English profile can be taller than its experience column. Both columns
+// must contribute to the card height; do not clip either column or the footer.
+@css {
+  @media screen {
+    html[lang="en"] body:not(.print) { min-width: 0; }
+    html[lang="en"] body:not(.print) .container {
+      display: grid;
+      grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+      width: calc(100% - 24px);
+      max-width: 1060px;
+    }
+    html[lang="en"] body:not(.print) .sidebar,
+    html[lang="en"] body:not(.print) .main {
+      position: relative;
+      inset: auto;
+      width: auto;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    html[lang="en"] body:not(.print) .sidebar { border-radius: 4px 0 0 4px; }
+    html[lang="en"] body:not(.print) .main { border-radius: 0 4px 4px 0; }
+    html[lang="en"] body:not(.print) .exp img { max-width: 100%; }
+    html[lang="en"] body:not(.print) footer { padding: 0 12px; }
+  }
+  @media screen and (max-width: 760px) {
+    html[lang="en"] body:not(.print) .container { grid-template-columns: minmax(0, 1fr); }
+    html[lang="en"] body:not(.print) .sidebar { border-radius: 4px 4px 0 0; }
+    html[lang="en"] body:not(.print) .main { border-radius: 0 0 4px 4px; }
+  }
+}

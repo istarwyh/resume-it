@@ -7,6 +7,33 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const out = path.resolve('test-results');
 fs.mkdirSync(out, { recursive: true });
 const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
+async function checkEnglishWebLayout(browser, name) {
+  for (const width of [1280, 768, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      await page.route(/^https?:/, route => route.abort());
+      await page.goto(pathToFileURL(path.resolve('dist', name)).href);
+      const layout = await page.evaluate(() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        const bottom = selector => Math.max(...[...document.querySelectorAll(selector)]
+          .map(node => node.getBoundingClientRect().bottom));
+        return {
+          width: document.documentElement.clientWidth,
+          scroll: document.documentElement.scrollWidth,
+          card: rect('.container').bottom,
+          left: bottom('.sidebar dd, .sidebar .title, .sidebar .note'),
+          right: bottom('.main .project-item, .main .skill'),
+          footer: rect('footer').top,
+        };
+      });
+      assert.ok(layout.scroll <= layout.width + 1, name + ': no horizontal page overflow at ' + width);
+      assert.ok(Math.max(layout.left, layout.right) < layout.card, name + ': card contains both columns');
+      assert.ok(layout.footer >= layout.card, name + ': footer follows all content');
+    } finally {
+      await page.close();
+    }
+  }
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -89,6 +116,9 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
       }
       assert.deepEqual(errors, [], 'Unexpected page JavaScript errors');
       await page.close();
+    }
+    for (const name of ['index-en.html', 'index-en-general.html']) {
+      await checkEnglishWebLayout(browser, name);
     }
     const auto = await browser.newPage();
     await auto.route(/^https?:/, route => route.abort());
