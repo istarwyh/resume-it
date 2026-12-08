@@ -12,9 +12,11 @@
     "fonts/fontawesome-webfont.ttf": "aa58f33f239a0fb02f5c7a6c45c043d7a9ac9a093335806694ecd6d4edc0d6a8",
     "fonts/fontawesome-webfont.woff": "ba0c59deb5450f5cb41b3f93609ee2d0d995415877ddfa223e8a8a7533474f07",
     "fonts/fontawesome-webfont.woff2": "2adefcbc041e7d18fcf2d417879dc5a09997aa64d675b7a3c4b6ce33da13f3fe",
-    "index-en.html": "e13bcc70da955eccec18a94842ca20795e52e6d381aced195ffdd2cdb1d6d159",
+    "index-en-general.html": "7b994c201b0729fd5ba93565d1661ac47d318f3a9b2052544ff78ad485b3da91",
+    "index-en.html": "6f566bcfd9f913243581c12845223524b08e16036999c4ac59e3097eb01247d0",
     "index.html": "6bc6db9ac60cd7394c917a93857563463b4aded0a8241f9731a006a431b2a8c1",
-    "print-en.html": "9d21f7afdc4c6f86bc4f695b4487275adb15f53f0e5b9aee55677cb01ea42785",
+    "print-en-general.html": "94cdb4450e172d7126601b84737ca4b01d08cbfbae452e30fee92f447667c09c",
+    "print-en.html": "87a861b9ec435ebb7b48481f6a9282c94267a71803fce71a289e21207dd142f4",
     "print.html": "789d53c60f5a0f3f981ee4af9cbc05dee60213d3464a418f52230ead03c79369"
   }
 }
