@@ -4,7 +4,7 @@
   "targetId": "patsnap-lead-agent-systems",
   "targetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
   "locale": "en",
-  "baseHash": "016101cf3913d3fd50d9b5215c14e2d307e7956ec5172dd4eca1788296c4acef",
+  "baseHash": "b9aa42ccc12006eef41b2164266fbe875319c80ae7943f1dda398f015404cd0c",
   "projectIds": [
     "insurance-quick-check",
     "dabao",
@@ -30,7 +30,7 @@
         "dabao",
         "insurance-quick-check"
       ],
-      "note": "源简历明确项目制协同 3 人及多职能交付。JD 的 leading team 是否接受项目制技术带队待雇主确认；不等同直属管理。"
+      "note": "以虚线技术负责人身份协调 3 名工程师，并负责保险快查的跨职能交付。JD 对团队领导的具体口径待确认。"
     },
     {
       "requirementId": "python",
@@ -104,7 +104,7 @@
         "insurance-quick-check",
         "dabao"
       ],
-      "note": "滚动评测、元评测、Bad Case 到验证发布闭环明确；代码评审制度与亲自编码模块细节需补充。"
+      "note": "保险快查有 200+ 样本滚动评测和元评测；Super Harness 有生产问题发现、修复、沙箱验证、发布和监控闭环。代码评审制度与亲自编码模块细节待补充。"
     }
   ],
   "overrides": {
@@ -117,8 +117,8 @@
       ]
     },
     "description": {
-      "text": "5+ years in backend and AI agent engineering. Ant Group P7; project owner for Insurance Quick Check and Da Bao Business Harness. Focused on **agent runtime, context engineering, MCP, evaluation and reliable production delivery**.",
-      "reason": "Lead with established engineering responsibilities; do not claim a from-scratch agent loop or Python expertise.",
+      "text": "Software engineer with 5+ years across backend and production AI applications. At Ant Group (P7), led cross-functional delivery of Insurance Quick Check, an agent serving **8M monthly active users**. Now lead **Da Bao Super Harness**, with a focus on agent runtime, context engineering, MCP, and production evaluation.",
+      "reason": "Use the current resume's 8M Agent MAU figure and Super Harness role; foreground experience relevant to Patsnap's agent systems role.",
       "evidenceIds": [
         "insurance-quick-check",
         "dabao",
@@ -126,22 +126,22 @@
       ]
     },
     "project:insurance-quick-check": {
-      "text": "Led a million-MAU insurance agent architecture using **Runtime-Executor-SessionPool** across context production, page generation and chatbot workflows; peak traffic approximately **2,000 requests/minute**. Coordinated application, algorithm, search and frontend teams.\n\nStructured policy documents, OCR and product facts into reusable context. Supported **20,000 products and 100,000+ tasks** with long-running scheduling, retries and quality checks.\n\nBuilt evaluation across completeness, faithfulness, reasoning quality and compliance on **200+ rolling samples**, plus meta-evaluation of repeatability and agreement with expert scoring.",
-      "reason": "Million-MAU wording avoids conflicting exact MAU claims. Retain scale from existing resume, omit absolute delivery and ambiguous accuracy metrics. Runtime architecture does not imply independent implementation of every engine component.",
+      "text": "Led the production architecture and cross-functional delivery of insurance search and chatbot workflows serving **8M MAU** and handling about **2,000 requests/minute** at peak. Designed **Runtime–Executor–SessionPool** boundaries for context production, page generation, and chatbot workflows.\n\nTurned policy documents, OCR, and product facts into reusable context. Supported **20,000 products and 100,000+ generation tasks** with long-running scheduling, retries, and quality checks.\n\nBuilt rolling evaluation on **200+ samples** across completeness, faithfulness, reasoning quality, and compliance. Added meta-evaluation for repeatability and agreement with expert scoring.",
+      "reason": "Use the scale and ownership stated in the current English resume and retain the evaluation methods relevant to the job.",
       "evidenceIds": [
         "insurance-quick-check"
       ]
     },
     "project:dabao": {
-      "text": "Lead a business harness built on **Codex App Server**, providing capability discovery, execution-trace observability, sandbox experiments and evaluation gates. Coordinate **three engineers on a project basis**; integrated Ant Xiaobao and Insurance Quick Check.\n\nConnect production bad cases to diagnosis and repair, sandbox validation, PRs / controlled releases and production feedback. Extend this verified-delivery workflow toward business-growth experiments.",
-      "reason": "Explicitly attribute execution foundation to Codex App Server; describe project coordination, not direct-report management. Omit unverified improvement metrics and security claims.",
+      "text": "Dotted-line technical lead for the department’s **Da Bao Super Harness**, coordinating **three engineers**. Connected production issue discovery and trace analysis to repair, sandbox validation, release gates, and monitoring.\n\nUsed by **Ant Xiaobao and Insurance Quick Check**. The harness identifies about **200 issues per week**, with **AI contributing to the resolution of 70% of issues**. Now extending the workflow to business growth experiments.",
+      "reason": "Use the current initiative name, technical leadership scope, and operating metrics from the latest English profile.",
       "evidenceIds": [
         "dabao"
       ]
     },
     "project:mcp-toolchain": {
-      "text": "Led **MCPBridge and domain MCP servers**, adapting existing HTTP / HSF services into reusable tools for business data, rules, retrieval and analytics. Designed **tool schemas, discovery, argument construction, error feedback and context enrichment** to reuse domain capabilities across agents.",
-      "reason": "Show tooling infrastructure and reuse without asserting a complete MCP Hub, skill engine or unsupported service count.",
+      "text": "Led **MCPBridge and the Ant Insurance domain MCP server**, exposing **100+ existing HTTP/HSF services** as reusable tools for business data, rules, search, and analytics. Designed tool schemas, discovery, argument handling, error feedback, and context enrichment.",
+      "reason": "Use the current resume's service count and retain the concrete tool integration work relevant to the job.",
       "evidenceIds": [
         "mcp-toolchain"
       ]
@@ -161,14 +161,14 @@
       ]
     },
     "project:mcpadvisor": {
-      "text": "Built MCPAdvisor for natural-language-driven **MCP server discovery, selection and installation**. Team leader; **2nd Place, 2025 OceanBase AI Hackathon**.",
-      "reason": "Concrete open-source evidence for tool discovery and technical leadership.",
+      "text": "Built an open-source tool for natural-language **MCP server discovery and selection**. Led the team that placed **second at the 2025 OceanBase AI Hackathon**.",
+      "reason": "Use the current English profile's description of the tool and hackathon result.",
       "evidenceIds": [
         "mcpadvisor"
       ]
     }
   },
-  "reason": "Prioritize production runtime and context engineering, then business harness, MCP, retrieval, evaluation and complex backend delivery. Preserve employer history and distinguish technical coordination from line management. Reuse the existing Patsnap target; English sibling of the Chinese variant.",
+  "reason": "Prioritize production runtime, context engineering, and evaluation, followed by Super Harness delivery, MCP infrastructure, retrieval, and distributed backend work. Keep the Chatbot RAG and A2UI project for its direct relevance to the Patsnap JD.",
   "review": null,
   "refreshHistory": [
     {
@@ -176,6 +176,18 @@
       "previousBaseHash": "e74576f12fa5430fc66f345b9e0d5b7dbee3207b731866c7232c5f1f2a8e6654",
       "previousTargetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
       "reason": "Rebased source hash on unchanged canonical repository files; published independent English variant with owner authorization, preserving review status."
+    },
+    {
+      "at": "2026-12-10T15:51:16.842Z",
+      "previousBaseHash": "016101cf3913d3fd50d9b5215c14e2d307e7956ec5172dd4eca1788296c4acef",
+      "previousTargetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
+      "reason": "Compared both source resumes and the December 8 English profile with the stored Patsnap JD. Updated the Super Harness role and metrics, Insurance Quick Check scale, and MCP service count while retaining role-specific RAG and A2UI evidence."
+    },
+    {
+      "at": "2026-12-10T16:08:15.170Z",
+      "previousBaseHash": "a9d45ad7ef0caf08f6b80b0135a21048daac010dde118ae07e68d57e226c21c3",
+      "previousTargetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
+      "reason": "Reconciled with the shared resume update in PR #6, which removed the English proficiency row from both source resumes."
     }
   ]
 }

@@ -1,13 +1,13 @@
 # Patsnap: Lead Engineer, AI Agent Systems
 
-English role-specific resume, published with the owner's authorization. The default Chinese and English resumes are unchanged.
+English role-specific resume based on the December 8, 2026 English profile and the shared resume data.
 
-- [Homepage layout PDF](documents/Wang-Yihui-Patsnap-Agent-Systems-EN-Homepage.pdf): green sidebar, portrait and project timeline; one custom-size page.
+- [Homepage layout PDF](documents/Wang-Yihui-Patsnap-Agent-Systems-EN-Homepage.pdf): one custom-size page with the portrait from the current public resume, green sidebar and project timeline.
 - [A4 PDF](documents/Wang-Yihui-Patsnap-Agent-Systems-EN.pdf): two pages using the existing print template.
 - [Target](targets/patsnap-lead-agent-systems.json)
 - [English variant](variants/patsnap-lead-agent-systems-en.json)
 
-The variant uses existing project IDs and separates supported, partial and unknown JD requirements. It does not claim strong Python expertise, a fully independently implemented agent loop, or formal direct-report management. The PDFs were checked against the existing resume and visually inspected. Owner fact attestation is not recorded; `review` remains null. No application has been sent.
+The variant uses existing project IDs and records where the resume supports each JD requirement. The December update includes Insurance Quick Check's 8M monthly active users, Da Bao Super Harness's technical leadership and operating metrics, and the 100+ services exposed through MCP. The PDFs are local previews and `review` remains null pending the owner's fact check.
 
 From the repository root:
 
@@ -21,4 +21,4 @@ npm run resume -- review patsnap-lead-agent-systems-en --reviewer "your name"
 npm run resume -- build patsnap-lead-agent-systems-en --pdf
 ```
 
-The committed PDFs are the 2026-10-31 prepared documents. `build --pdf` creates a new A4 export; it does not replace these files or reproduce the custom-size homepage PDF. Generated exports, submission histories, feedback and decisions are ignored by Git here. GitHub Pages still builds only the default resume; these documents are downloadable from this repository without changing the homepage.
+`build --pdf` writes an A4 PDF to a new export directory. The homepage PDF is rendered separately from the English screen template, with the current public portrait copied into the local render assets. Git ignores generated exports, submission histories, feedback and decisions. GitHub Pages builds the default resume independently.
