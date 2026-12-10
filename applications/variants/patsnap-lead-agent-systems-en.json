@@ -4,7 +4,7 @@
   "targetId": "patsnap-lead-agent-systems",
   "targetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
   "locale": "en",
-  "baseHash": "a9d45ad7ef0caf08f6b80b0135a21048daac010dde118ae07e68d57e226c21c3",
+  "baseHash": "b9aa42ccc12006eef41b2164266fbe875319c80ae7943f1dda398f015404cd0c",
   "projectIds": [
     "insurance-quick-check",
     "dabao",
@@ -182,6 +182,12 @@
       "previousBaseHash": "016101cf3913d3fd50d9b5215c14e2d307e7956ec5172dd4eca1788296c4acef",
       "previousTargetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
       "reason": "Compared both source resumes and the December 8 English profile with the stored Patsnap JD. Updated the Super Harness role and metrics, Insurance Quick Check scale, and MCP service count while retaining role-specific RAG and A2UI evidence."
+    },
+    {
+      "at": "2026-12-10T16:08:15.170Z",
+      "previousBaseHash": "a9d45ad7ef0caf08f6b80b0135a21048daac010dde118ae07e68d57e226c21c3",
+      "previousTargetHash": "ec49c258cc3c4070f5e07e1e0b8b03704ab772489986206ec619b8ae6a6fdc68",
+      "reason": "Reconciled with the shared resume update in PR #6, which removed the English proficiency row from both source resumes."
     }
   ]
 }
