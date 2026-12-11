@@ -1,0 +1,45 @@
+{% extends "base.njk" %}
+{% block content %}
+  <div class="heading">
+    <div><h1>面试档案</h1><p>把当时的准备、真实问答和下一次要练的事留在一起。</p></div>
+    <a class="button primary" href="#new">新建档案</a>
+  </div>
+  <div class="layout">
+    <section aria-label="档案列表">
+      <form method="get" class="search">
+        <input aria-label="搜索档案" name="q" value="{{ q }}" placeholder="搜索公司、岗位或标签">
+        <button>搜索</button>
+      </form>
+      <div class="case-list">
+      {% for record in cases %}
+        <a class="case-row" href="/cases/{{ record.id }}">
+          <div><strong>{{ record.role }}</strong><span>{{ record.company }}{% if record.tags %} · {{ record.tags }}{% endif %}</span></div>
+          <span aria-hidden="true">→</span>
+        </a>
+      {% else %}
+        <p class="empty">{% if q %}没有符合条件的档案。{% else %}还没有面试档案。{% endif %}</p>
+      {% endfor %}
+      </div>
+    </section>
+    <aside class="panel" id="new">
+      <h2>新建档案</h2>
+      <form data-api="/api/cases" data-next="case">
+        <label>公司<input name="company" maxlength="160" required></label>
+        <label>岗位<input name="role" maxlength="160" required></label>
+        <label>标签<input name="tags" placeholder="例如 Agent、后端"></label>
+        <button class="primary">创建档案</button>
+        <div data-result aria-live="polite"></div>
+      </form>
+      <details>
+        <summary>导入旧 Markdown</summary>
+        <form data-api="/api/cases/import" data-next="case" data-import>
+          <label>档案文件<input name="file" type="file" accept=".md,.markdown,text/plain" required></label>
+          <label>公司（可选）<input name="company"></label>
+          <label>岗位（可选）<input name="role"></label>
+          <button>导入档案</button>
+          <div data-result aria-live="polite"></div>
+        </form>
+      </details>
+    </aside>
+  </div>
+{% endblock %}

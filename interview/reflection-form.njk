@@ -1,0 +1,28 @@
+<form data-api="{{ '/api/reflections/' + reflection.id if reflection else '/api/rounds/' + round.id + '/reflections' }}"
+      data-method="{{ 'PATCH' if reflection else 'POST' }}" data-reflection {% if not reflection %}id="new-reflection"{% endif %}>
+  {% if reflection %}<input type="hidden" name="revision" value="{{ reflection.revision }}">{% endif %}
+  <label>真实问法<textarea name="question" rows="2">{{ reflection.question }}</textarea></label>
+  <label>当时的回答<textarea name="answer" rows="2">{{ reflection.answer }}</textarea></label>
+  <div class="fields two">
+    <label>招聘方反馈<textarea name="feedback" rows="2">{{ reflection.feedback }}</textarea></label>
+    <label>我的观察和判断<textarea name="observation" rows="2">{{ reflection.observation }}</textarea></label>
+  </div>
+  <div class="fields timing">
+    <label>录音出处<select name="assetId"><option value="">无录音引用</option>
+      {% for asset in record.assets %}{% if asset.kind == 'audio' and asset.roundId == round.id %}
+        <option value="{{ asset.id }}" {% if reflection.assetId == asset.id %}selected{% endif %}>{{ asset.name }}</option>
+      {% endif %}{% endfor %}
+    </select></label>
+    <label>开始（秒）<input name="start" type="number" min="0" step="0.001" value="{{ reflection.startMs / 1000 if reflection.assetId else '' }}"></label>
+    <label>结束（秒）<input name="end" type="number" min="0" step="0.001" value="{{ reflection.endMs / 1000 if reflection.assetId and reflection.endMs != null else '' }}"></label>
+  </div>
+  {% if reflection.assetId %}<button type="button" class="time" data-seek="{{ reflection.assetId }}" data-start="{{ reflection.startMs }}" data-end="{{ reflection.endMs }}">回听 {{ timeLabel(reflection.startMs) }}</button>{% endif %}
+  <label>下次练什么，怎样验证<textarea name="goal" rows="2">{{ reflection.goal }}</textarea></label>
+  {% if reflection %}
+    <div class="fields practice">
+      <label>复练日期<input name="practiceDate" type="date" value="{{ reflection.practiceDate }}"></label>
+      <label>复练结果<textarea name="practiceResult" rows="2">{{ reflection.practiceResult }}</textarea></label>
+    </div>
+  {% endif %}
+  <button class="primary">{{ "保存复盘" if reflection else "添加复盘" }}</button><div data-result aria-live="polite"></div>
+</form>

@@ -1,0 +1,81 @@
+<section class="panel">
+  <h2>{{ round.name }} · 反思</h2>
+  {% if round.preparation %}<details><summary>回看本轮准备</summary><div class="prose">{{ round.preparation | preparedMarkdown | safe }}</div></details>{% endif %}
+  <form data-api="{{ api }}/rounds/{{ round.id }}" data-method="PATCH" data-stay>
+    <input type="hidden" name="revision" value="{{ round.revision }}">
+    <label>面后速记<textarea name="notes" rows="5" data-markdown placeholder="记下真实问答、表现好的地方和想改的一点">{{ round.notes }}</textarea></label>
+    <button>保存速记</button><div data-result aria-live="polite"></div>
+  </form>
+</section>
+<section class="panel">
+  <h2>录音与转写</h2>
+  <form data-upload="{{ api }}/assets" data-round="{{ round.id }}">
+    <label>本轮录音<input name="file" type="file" accept=".m4a,.wav,.mp3,.ogg,.flac,.webm,audio/*" required></label>
+    <button>导入录音</button><div data-result aria-live="polite"></div>
+  </form>
+  {% for asset in record.assets %}
+    {% if asset.kind == 'audio' and asset.roundId == round.id %}
+      <div class="attachment">
+        <strong>{{ asset.name }}</strong>
+        <audio id="audio-{{ asset.id }}" controls preload="metadata" src="{{ api }}/assets/{{ asset.id }}"></audio>
+        {% if modelReady %}
+          <form data-api="{{ api }}/rounds/{{ round.id }}/transcriptions" data-job class="inline">
+            <input type="hidden" name="assetId" value="{{ asset.id }}">
+            <label>主要语言<select name="language"><option value="auto">自动识别</option><option value="zh">中文</option><option value="en">英文</option></select></label>
+            <button>本地转写</button><div data-result aria-live="polite"></div>
+          </form>
+        {% else %}<p class="muted">配置 INTERVIEW_WHISPER_MODEL 后即可本地转写。</p>{% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  {% for job in record.jobs %}
+    {% if job.roundId == round.id and job.kind == 'transcribe' and job.status != 'done' %}
+      <div class="job" data-job-status="{{ job.id }}" data-status="{{ job.status }}">
+        {% if job.status == 'failed' %}<p class="error">{{ job.error }}。可从录音处重试。</p>
+        {% else %}<p class="muted">录音正在转写</p>{% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  <details>
+    <summary>导入已有转写</summary>
+    <form data-api="{{ api }}/rounds/{{ round.id }}/transcriptions" data-transcript>
+      <label>关联录音<select name="assetId" aria-label="关联录音"><option value="">暂无</option>
+        {% for asset in record.assets %}{% if asset.kind == 'audio' and asset.roundId == round.id %}<option value="{{ asset.id }}">{{ asset.name }}</option>{% endif %}{% endfor %}
+      </select></label>
+      <label>转写文件（可选）<input name="file" type="file" accept=".md,.txt,.srt,.vtt"></label>
+      <label>或粘贴转写<textarea name="text" rows="4" placeholder="[00:18] 面试官的实际问法"></textarea></label>
+      <button>保存转写</button><div data-result aria-live="polite"></div>
+    </form>
+  </details>
+  {% for transcript in transcripts %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>转写 · {{ transcript.createdAt | replace("T", " ") | truncate(16, true, "") }}</summary>
+      {% if transcript.text and not transcript.segments.length %}<div class="prose">{{ transcript.text | preparedMarkdown | safe }}</div>{% endif %}
+      <div class="segments">
+      {% for segment in transcript.segments %}
+        <div class="segment">
+          {% if transcript.assetId %}
+            <button type="button" class="time" data-seek="{{ transcript.assetId }}" data-start="{{ segment.startMs }}" data-end="{{ segment.endMs }}">{{ segment.label }}</button>
+          {% else %}<span class="time">{{ segment.label }}</span>{% endif %}
+          <span>{{ segment.text }}</span>
+          {% if transcript.assetId %}<button type="button" class="subtle" data-cite="{{ transcript.assetId }}" data-start="{{ segment.startMs }}" data-end="{{ segment.endMs }}">引用片段</button>{% endif %}
+        </div>
+      {% else %}
+        {% if not transcript.text %}<p class="muted">没有识别到语音。</p>{% endif %}
+      {% endfor %}
+      </div>
+    </details>
+  {% endfor %}
+</section>
+<section class="panel">
+  <h2>关键问答与复练</h2>
+  {% for reflection in round.reflections %}
+    <details id="reflection-{{ reflection.id }}" {% if loop.first %}open{% endif %}>
+      <summary>{{ reflection.question or reflection.goal or '复盘条目' }}{% if reflection.practiceResult %} · 已复练{% endif %}</summary>
+      {% include "reflection-form.njk" %}
+    </details>
+  {% endfor %}
+  {% set reflection = null %}
+  <h3>添加一条复盘</h3>
+  {% include "reflection-form.njk" %}
+</section>

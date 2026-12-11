@@ -21,6 +21,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-noto-cjk
       - run: npm run test:browser
       - run: npm run test:workspace-browser
+      - run: npm run test:interview-browser
       - uses: actions/upload-artifact@v4
         if: always()
         with:

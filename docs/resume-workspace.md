@@ -34,7 +34,7 @@ npm run resume -- catalog --locale zh
 
 ### 1. 录入岗位及要求
 
-复制 `examples/target.json` 到工作台目录，替换为真实 JD（示例是虚构岗位，不代表招聘仍开放）。要求列表里的 `hard` 只根据 JD 明确措辞填写，不把偏好当硬门槛。
+复制 `examples/resume-workspace/target.json` 到工作台目录，替换为真实 JD（示例是虚构岗位，不代表招聘仍开放）。要求列表里的 `hard` 只根据 JD 明确措辞填写，不把偏好当硬门槛。
 
 ```bash
 npm run resume -- target company-agent --input /absolute/private/target.json
@@ -106,7 +106,7 @@ npm run resume -- decide feedback-UUID --decision accept --reviewer "本人姓�
 npm run resume -- review company-agent-zh --reviewer "本人姓名"
 ```
 
-`examples/feedback.json` 是明确标注的虚构反馈。真实反馈要记录面试轮次、观察、分类、置信度，可补充原话和推断。不要把推断填成面试官原话。提案可改变选材、表达、理由、要求映射；不允许更改目标岗位、事实源、投递时间或旧快照。
+`examples/resume-workspace/feedback.json` 是明确标注的虚构反馈。真实反馈要记录面试轮次、观察、分类、置信度，可补充原话和推断。不要把推断填成面试官原话。提案可改变选材、表达、理由、要求映射；不允许更改目标岗位、事实源、投递时间或旧快照。
 
 提案记录当前版本摘要；提案之后版本又改变时，采纳会报冲突，需要重新对照并创建新提案。接受后 review 清空。系统先保存决定，再应用版本修改；若中途进程退出，可用 `recover-decision <feedback-id>` 恢复，且不会覆盖已经发生的其他修改。相同提案不能重复决定。
 
