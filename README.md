@@ -14,7 +14,7 @@ resume-it
 | `data.yaml`、`data-en.yaml`、`data-sources.json` | 中英文简历资料和经历来源索引 |
 | `profiles/`、`template/`、`src/` | 公开简历的选材配置、页面模板和资源 |
 | `applications/` | 已选择公开的岗位、定制版本和 PDF |
-| `archive/` | 历史简历资料 |
+| `archive/` | [历史简历资料及重复快照索引](archive/README.md) |
 | `lib/`、`scripts/` | 简历渲染和岗位工作台代码 |
 | `interview/`、`lib/interview/` | 面试工作台页面、本地服务和 SQLite 存储 |
 | `examples/resume-workspace/`、`examples/interviews/` | 工作台的虚构 JSON 示例和空白面试档案模板 |
