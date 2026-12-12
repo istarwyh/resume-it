@@ -1,5 +1,5 @@
 ---
-update_time: '2026.10.17'
+update_time: '2026.12.12'
 name: Yihui Wang (Halley)
 nickname: 晓灰
 meta_content: Peking University,Ant Group,P7,Agent Harness,Agent Runtime,RAG,MCP,Generative UI
@@ -48,6 +48,9 @@ contact:
     value: istarwyh
 
 honor:
+  -
+    icon: fa-trophy
+    name: 'Shanghai (Yangtze River Delta) Entrepreneurship Competition for Young and Mid-Career Participants | Finalist'
   -
     icon: fa-star
     date: 2026
@@ -99,26 +102,24 @@ experience:
               Used in **Ant Xiaobao and Insurance Quick Check** to support continuous iteration of products serving 10 million monthly active users. The harness identifies **200 issues per week on average**; AI participates in resolving **70% of issues**, and the **basic-issue rate is 4%**. Now expanding into **business growth strategy optimization**.
           -
             id: insurance-quick-check
-            name: Insurance Quick Check · Architecture / Context / Page AIGC
-            date: 2025.06 - 2026.08
+            name: Insurance Quick Check
+            date: 2025.06 - 2026.09
             img:
             website: https://xiaohui.cool/program/llm/%E7%9B%B8%E6%AF%94%E5%B1%82%E5%87%BA%E4%B8%8D%E7%A9%B7%E7%9A%84-Agent-%E6%A1%86%E6%9E%B6%EF%BC%8C%E4%B8%8D%E5%8F%98%E7%9A%84-Agent-Protocol-%E6%98%AF%E4%BB%80%E4%B9%88
             source_code:
             des: !!md |
-              <img src="assets/images/cc.png" alt="Insurance Quick Check architecture" style="float:right;width:125px;margin:0 0 4px 10px;border-radius:4px;">Project owner for the Ant Insurance homepage vertical-search entry. Coordinated two application, one algorithm, two search/recommendation, and three frontend engineers across teams; led the architecture and production pipeline across **context assets, page AIGC, and Chatbot**. A Runtime-Executor-SessionPool Harness supports multiple production workflows and is partly reused by risk-control and post-sales teams. Serves 8M Agent MAU with peak online traffic around **2,000 RPM**.
+              <img src="assets/images/cc.png" alt="Insurance Quick Check architecture" style="float:right;width:125px;margin:0 0 4px 10px;border-radius:4px;">Owned the Ant Insurance homepage vertical-search entry and coordinated two application, one algorithm, two search/recommendation, and three frontend engineers. Led the architecture for **structured context, page generation, and Q&A**. A Runtime-Executor-SessionPool Harness supports those workflows and is partly reused for risk control and post-sales. The Agent serves **8M MAU** with peak traffic around **2,000 RPM**.
 
-              Produced structured context from policy documents, OCR materials, and product facts for page AIGC and Chatbot use. Across about **20,000 products and 100,000+ tasks**, long-running scheduling, automatic retries, and quality validation achieved **100% final delivery success**. Over a rolling 200+ sample set, the evaluator measures completeness, faithfulness, logical expression, and compliance at about **98% accuracy**. Meta-evaluation uses RCR (Repeat-Consistency Rate) to measure stability, currently about **90%**; established ESF (Expert-Score Reproducibility) from scratch, aligning expert judgments by Checkpoint and reaching about **70%**.
+              Built a context pipeline from policy documents, OCR materials, and product facts for Q&A and hybrid offline/online page generation. Scheduling, retries, and validation achieved **100% final delivery success** for offline workflows across about **20,000 products and 100,000+ tasks**. Evaluation covers completeness, faithfulness, logic, and compliance at about **98% accuracy** over 200+ rolling samples. Meta-evaluation measures **90%** Repeat-Consistency Rate (RCR). I established the Expert-Score Reproducibility (ESF) mechanism, which reproduces expert judgments at individual checkpoints about **70%** of the time.
           -
             id: chatbot
             name: Chatbot · Product-Pool RAG / Embedding / A2UI
-            date: 2025.06 - 2026.08
+            date: 2025.06 - 2026.09
             img:
             website: https://xiaohui.cool/program/llm/RAG-%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%EF%BC%9AQQ-%E4%BA%A7%E5%93%81%E5%8F%AC%E5%9B%9E%E4%B8%8E-QA-%E6%96%87%E6%A1%A3%E5%AF%BC%E8%88%AA
             source_code:
             des: !!md |
-              The Chatbot separates product selection from product presentation. Algorithm / search teams own Agentic Search selection on top of my Harness; I owned the product-pool RAG / Embedding pipeline, including query embedding, Elasticsearch retrieval, concurrent fallback, and source navigation over product materials.
-
-              Led the **A2UI backend protocol and event stream**, validating and finalizing the contract through a full-stack demo. The event stream drives the frontend team’s implementation of interactive cards and shelves; I owned the protocol and backend path, while frontend engineers owned production rendering, enabling more complex and flexible generative UI than fixed interfaces.
+              Owned **product-pool RAG and embeddings**, including query embeddings, Elasticsearch retrieval, concurrent fallback, and source navigation. The algorithm and search teams reused the Harness and owned Agentic Search product selection. Designed and prototyped the **A2UI backend protocol and event stream** that the frontend team used to render interactive cards and product shelves.
           -
             id: mcp-toolchain
             name: MCP / Tool Calling Toolchain
