@@ -1,5 +1,5 @@
 ---
-update_time: '2026.10.17'
+update_time: '2026.12.12'
 name: 王艺辉
 nickname: 晓灰
 meta_content: 北京大学,蚂蚁集团,P7,Agent Harness,Agent Runtime,RAG,MCP,Generative UI
@@ -49,6 +49,9 @@ contact:
     value: istarwyh
 
 honor:
+  -
+    icon: fa-trophy
+    name: '上海（长三角）中青年新创业大赛 · 决赛入围'
   -
     icon: fa-star
     date: 2026
@@ -100,26 +103,24 @@ experience:
               目前应用于 **蚁小保、保险快查**，推动千万 MAU 产品的持续迭代；周均发现 **200 个 Issue**，**AI 参与解决率 70%**，**低级问题率 4%**。目前正拓展至 **业务增长策略优化**。
           -
             id: insurance-quick-check
-            name: 保险快查 · 应用架构 / 上下文 / 页面 AIGC
-            date: 2025.06 - 2026.08
+            name: 保险快查
+            date: 2025.06 - 2026.09
             img:
             website: https://xiaohui.cool/program/llm/%E7%9B%B8%E6%AF%94%E5%B1%82%E5%87%BA%E4%B8%8D%E7%A9%B7%E7%9A%84-Agent-%E6%A1%86%E6%9E%B6%EF%BC%8C%E4%B8%8D%E5%8F%98%E7%9A%84-Agent-Protocol-%E6%98%AF%E4%BB%80%E4%B9%88
             source_code:
             des: !!md |
-              <img src="assets/images/cc.png" alt="保险快查架构" style="float:right;width:125px;margin:0 0 4px 10px;border-radius:4px;">任蚂蚁保首页垂搜入口项目负责人，应用侧协同 2 名同学，并协调算法 1 人、搜推 2 人、前端 3 人跨部门交付；主导总体架构与生产链路，将应用拆分为 **上下文沉淀、页面 AIGC、Chatbot**，以 Runtime-Executor-SessionPool 统一承载多条生产链路并部分复用于风控、保后业务。服务 800 万 Agent MAU，在线链路峰值约 **2000 RPM**。
+              <img src="assets/images/cc.png" alt="保险快查架构" style="float:right;width:125px;margin:0 0 4px 10px;border-radius:4px;">任蚂蚁保首页垂搜入口项目负责人，应用侧协同 2 名同学，并协调算法 1 人、搜推 2 人、前端 3 人跨部门交付。主导 **上下文生产、页面 AIGC 和智能问答**的应用架构，以 Runtime-Executor-SessionPool 承载生产链路，并部分复用于风控、保后业务。服务 **800 万 Agent MAU**，在线链路峰值约 **2000 RPM**。
 
-              将原始条款、OCR 材料和产品事实生产为结构化上下文，供页面 AIGC 与 Chatbot 调度；在约 **2 万产品、十万级任务**规模下，通过长程调度、自动重试和质量校验实现离线任务最终交付成功率 **100%**。页面采用离线 / 在线混合生产；评估器从完整度、忠实度、逻辑表达与合规四方面对 200+ 样本滚动评测，准确率约 **98%**。元评测以 RCR（重复评测一致率）衡量稳定性，当前约 **90%**；从零建立 ESF（专家判分复现率）机制，按 Checkpoint 对齐专家判分，当前约 **70%**。
+              将条款、OCR 材料和产品事实转为结构化上下文，供页面生成与智能问答复用。页面采用离线 / 在线混合生产。在约 **2 万产品、十万级任务**规模下，长程调度、自动重试和质量校验使离线任务最终交付成功率达 **100%**。评估器在 200+ 样本上滚动评测完整度、忠实度、逻辑表达与合规，准确率约 **98%**。元评测以 RCR（重复评测一致率）衡量稳定性，当前约 **90%**。从零建立 ESF（专家判分复现率）机制，按 Checkpoint 对齐专家判分，当前约 **70%**。
           -
             id: chatbot
             name: Chatbot · 品池 RAG / Embedding / A2UI
-            date: 2025.06 - 2026.08
+            date: 2025.06 - 2026.09
             img:
             website: https://xiaohui.cool/program/llm/RAG-%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%EF%BC%9AQQ-%E4%BA%A7%E5%93%81%E5%8F%AC%E5%9B%9E%E4%B8%8E-QA-%E6%96%87%E6%A1%A3%E5%AF%BC%E8%88%AA
             source_code:
             des: !!md |
-              Chatbot 分为选品与对品表达：Agentic Search 选品由算法 / 搜推同学负责并复用本人建设的 Harness；本人负责品池 RAG / Embedding 工程链路，完成 Query 向量化、Elasticsearch 召回、三路并发降级与产品材料原文导航。
-
-              主导 **A2UI 后端协议与事件流**，通过全栈 Demo 验证并确定协议，以事件驱动前端团队实现交互式卡片与货架；本人负责协议和后端链路，前端团队负责具体渲染，实现比固定 UI 更复杂、灵活的生成式交互。
+              负责 **品池 RAG / Embedding** 工程链路，包括查询向量化、Elasticsearch 召回、三路并发降级与产品材料原文导航。算法 / 搜推团队复用 Harness，负责 Agentic Search 选品。主导 **A2UI 后端协议与事件流**，以全栈 Demo 验证协议，支持前端团队渲染交互式卡片和货架。
           -
             id: mcp-toolchain
             name: MCP / Tool Calling 工具链
