@@ -1,0 +1,52 @@
+{% extends "base.njk" %}
+{% block title %}{{ record.company }} · {{ record.role }} · 面试驱动进步{% endblock %}
+{% block content %}
+  {% set caseUrl = "/cases/" + record.id %}
+  {% set api = "/api/cases/" + record.id %}
+  {% set roundUrl = "&round=" + round.id if round else "" %}
+  <div class="heading">
+    <div><p class="company">{{ record.company }}</p><h1>{{ record.role }}</h1>{% if record.tags %}<p>{{ record.tags }}</p>{% endif %}</div>
+    <a class="button" href="{{ api }}/export.md">导出 Markdown</a>
+  </div>
+  <nav class="tabs" aria-label="档案视图">
+    <a href="{{ caseUrl }}?tab=role" {% if tab == 'role' %}aria-current="page"{% endif %}>岗位资料</a>
+    <a href="{{ caseUrl }}?tab=resume" {% if tab == 'resume' %}aria-current="page"{% endif %}>简历准备</a>
+    <a href="{{ caseUrl }}?tab=prepare{{ roundUrl }}" {% if tab == 'prepare' %}aria-current="page"{% endif %}>面试准备</a>
+    <a href="{{ caseUrl }}?tab=reflect{{ roundUrl }}" {% if tab == 'reflect' %}aria-current="page"{% endif %}>面试反思</a>
+  </nav>
+  {% if tab == 'role' %}
+    {% include "role.njk" %}
+  {% elif tab == 'resume' %}
+    {% if manageResume %}{% include "resume.njk" %}{% else %}{% include "resume-document.njk" %}{% endif %}
+  {% else %}
+    {% if tab == 'prepare' and round %}
+      <nav class="prepare-sections" aria-label="面试准备内容">
+        <a href="#role-questions">岗位常见问题</a><a href="#project-questions">个人经历深挖</a>
+      </nav>
+    {% endif %}
+    <div class="layout reverse">
+      <div>
+        {% if tab == 'prepare' %}{% include "common-questions.njk" %}{% endif %}
+        {% if round %}
+          {% if tab == 'prepare' %}{% include "prepare.njk" %}{% else %}{% include "reflect.njk" %}{% endif %}
+        {% else %}
+          <p class="empty">{% if tab == 'prepare' %}添加一个轮次，即可记录本轮的项目深挖题。{% else %}添加一个轮次，即可记录面试反思。{% endif %}</p>
+        {% endif %}
+      </div>
+      <aside class="panel sidebar">
+        <h2>轮次</h2>
+        <nav class="rounds" aria-label="面试轮次">
+          {% for item in record.rounds %}
+            <a href="{{ caseUrl }}?tab={{ tab }}&round={{ item.id }}" {% if round.id == item.id %}aria-current="page"{% endif %}>{{ item.name }}{% if item.date %}<small>{{ item.date }}</small>{% endif %}</a>
+          {% endfor %}
+        </nav>
+        <form data-api="{{ api }}/rounds" data-next="round" data-tab="{{ tab }}">
+          <label>轮次名称<input name="name" placeholder="例如 技术一面" required></label>
+          <label>日期<input name="date" type="date"></label>
+          <button>添加轮次</button>
+          <div data-result aria-live="polite"></div>
+        </form>
+      </aside>
+    </div>
+  {% endif %}
+{% endblock %}

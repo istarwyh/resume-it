@@ -1,0 +1,41 @@
+<section class="panel" id="project-questions">
+  <h2>个人经历深挖</h2>
+  <a data-round-resume target="_blank" rel="noopener"
+    {% if round.sentResume.kind == 'asset' %}href="{{ api }}/assets/{{ round.sentResume.id }}"
+    {% elif round.sentResume.kind == 'submission' %}href="{{ api }}/submissions/{{ round.sentResume.alias }}/{{ round.sentResume.id }}"
+    {% else %}hidden{% endif %}>打开实际发出的简历</a>
+  <div class="prose preparation-reading" data-preparation-reading data-question-reading {% if not round.preparation %}hidden{% endif %}>{{ round.preparation | preparedMarkdown | safe }}</div>
+  <details class="preparation-editor" data-preparation-editor {% if not round.preparation %}open{% endif %}>
+  <summary>编辑准备笔记</summary>
+  <form data-api="{{ api }}/rounds/{{ round.id }}" data-method="PATCH" data-stay data-preparation-form>
+    <input type="hidden" name="revision" value="{{ round.revision }}">
+    <div class="fields two">
+      <label>轮次名称<input name="name" value="{{ round.name }}" required></label>
+      <label>日期<input name="date" type="date" value="{{ round.date }}"></label>
+    </div>
+    <label>当轮实际发出的简历<select name="sentResume">
+      <option value="">暂无</option>
+      {% for submission in record.submissions %}
+        <option value="{{ {kind:'submission',alias:submission.alias,id:submission.id} | json }}" {% if round.sentResume.id == submission.id and round.sentResume.alias == submission.alias %}selected{% endif %}>快照 · {{ submission.submittedAt }} · {{ submission.channel }}</option>
+      {% endfor %}
+      {% for asset in record.assets %}{% if asset.kind == 'pdf' and (not asset.roundId or asset.roundId == round.id) %}
+        <option value="{{ {kind:'asset',id:asset.id} | json }}" {% if round.sentResume.id == asset.id %}selected{% endif %}>PDF · {{ asset.name }}</option>
+      {% endif %}{% endfor %}
+    </select></label>
+    <div class="preparation-field">
+      <label for="preparation">准备笔记</label>
+      <textarea name="preparation" rows="8" data-markdown id="preparation" placeholder="本轮要练的问题、拟用案例，以及想验证的一点">{{ round.preparation }}</textarea>
+    </div>
+    <button class="primary">保存面试准备</button><div data-result aria-live="polite"></div>
+  </form>
+  </details>
+</section>
+<section class="panel">
+  <h2>找回以前的问答</h2>
+  <form data-context="{{ record.id }}" data-round="{{ round.id }}" class="search">
+    <input name="q" aria-label="查找真实问答" placeholder="按问题、案例、岗位或标签查找">
+    <button>查找</button>
+    <div data-result aria-live="polite"></div>
+  </form>
+  <div data-context-results></div>
+</section>

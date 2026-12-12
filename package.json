@@ -10,8 +10,10 @@
     "test": "node --test --test-concurrency=1 tests/*.test.cjs",
     "test:browser": "node tests/print-browser.cjs",
     "resume": "node scripts/resume.cjs",
+    "interview": "node scripts/interview.cjs",
     "demo": "node scripts/demo.cjs",
-    "test:workspace-browser": "node tests/workspace-browser.cjs"
+    "test:workspace-browser": "node tests/workspace-browser.cjs",
+    "test:interview-browser": "node tests/interview-browser.cjs"
   },
   "repository": {
     "type": "git",

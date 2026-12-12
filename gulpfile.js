@@ -7,6 +7,7 @@ const $ = require('gulp-load-plugins')()
 const browserSync = require('browser-sync').create()
 
 const isProd = process.env.NODE_ENV === 'production'
+const assetOutput = process.argv.includes('resume-assets') && process.env.RESUME_ASSET_OUTPUT || 'dist'
 const chineseDataPath = 'data.yaml'
 const englighDataPath = 'data-en.yaml'
 const paths = {
@@ -22,7 +23,7 @@ gulp.task('fonts', function() {
 
   return gulp.src([
       'node_modules/font-awesome/fonts/fontawesome-webfont.*'])
-    .pipe(gulp.dest('dist/fonts/'))
+    .pipe(gulp.dest(path.join(assetOutput, 'fonts')))
     .pipe($.size())
 })
 
@@ -36,7 +37,7 @@ gulp.task('scripts', () => {
     ])
     .pipe($.uglify())
     .pipe($.concat({ path: 'scripts.js', stat: { mode: 0o666} }))
-    .pipe(gulp.dest('dist/assets/'))
+    .pipe(gulp.dest(path.join(assetOutput, 'assets')))
     .pipe($.size())
 })
 
@@ -53,7 +54,7 @@ gulp.task('styles', () => {
 			cascade: false
 		}))
     .pipe($.concat({ path: 'styles.css', stat: { mode: 0o666} }))
-    .pipe(gulp.dest('dist/assets/'))
+    .pipe(gulp.dest(path.join(assetOutput, 'assets')))
     .pipe($.size())
 })
 
@@ -75,7 +76,7 @@ gulp.task('images', () => {
   console.log('----------Starting images-----------');
 
   return gulp.src('src/assets/images/**/*')
-    .pipe(gulp.dest('dist/assets/images/'))
+    .pipe(gulp.dest(path.join(assetOutput, 'assets/images')))
     .pipe($.size())
 })
 
@@ -116,6 +117,7 @@ gulp.task('clean', async () => {
   fs.rmSync(path.join(__dirname, 'dist'), { recursive: true, force: true });
 })
 gulp.task('seal', async () => require('./lib/public-output.cjs').seal())
-gulp.task('build', gulp.series('clean', 'scripts', 'styles', 'fonts', 'images', 'html', 'seal'))
+gulp.task('resume-assets', gulp.series('scripts', 'styles', 'fonts', 'images'))
+gulp.task('build', gulp.series('clean', 'resume-assets', 'html', 'seal'))
 
 gulp.task('default', gulp.series('build', 'watch'))

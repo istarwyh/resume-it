@@ -14,7 +14,7 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox'] });
   try {
-    api.target(w, 'synthetic', require('../examples/target.json'));
+    api.target(w, 'synthetic', require('../examples/resume-workspace/target.json'));
     for (const locale of ['zh', 'en']) {
       const key = 'agent-' + locale;
       const v = api.variant(w, key, 'synthetic', locale);
@@ -43,7 +43,7 @@ const compact = value => value.normalize('NFKC').replace(/\s+/g, '');
       fs.copyFileSync(pdf, path.join(output, 'resume.pdf'));
       await page.screenshot({ path: path.join(output, 'preview.png'), fullPage: true });
       await page.close();
-      const feedback = api.feedback(w, submissionId, require('../examples/feedback.json'));
+      const feedback = api.feedback(w, submissionId, require('../examples/resume-workspace/feedback.json'));
       api.decide(w, feedback.id, 'accept', 'Test reviewer', 'Synthetic expression improvement');
       assert.throws(() => api.current(w, key, true), /unreviewed/);
       assert.deepEqual(api.verify(snapshotDir), original);

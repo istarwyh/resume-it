@@ -3,6 +3,23 @@ resume-it
 
 一个灵活的数据模板分离的在线简历生成器,效果：https://istarwyh.github.io/resume-it/
 
+## 面试驱动进步
+
+运行 `npm run interview` 打开本地面试工作台。每次接洽用一份档案串起简历准备、面试准备和面试反思。SQLite 保存笔记和转写，录音与 PDF 存在仓库外。见[使用说明](docs/interviews.md)和[技术方案](docs/tech/202612/interview-driven-growth.md)。
+
+## 项目目录
+
+| 位置 | 用途 |
+| --- | --- |
+| `data.yaml`、`data-en.yaml`、`data-sources.json` | 中英文简历资料和经历来源索引 |
+| `profiles/`、`template/`、`src/` | 公开简历的选材配置、页面模板和资源 |
+| `applications/` | 已选择公开的岗位、定制版本和 PDF |
+| `archive/` | 历史简历资料 |
+| `lib/`、`scripts/` | 简历渲染和岗位工作台代码 |
+| `interview/`、`lib/interview/` | 面试工作台页面、本地服务和 SQLite 存储 |
+| `examples/resume-workspace/`、`examples/interviews/` | 工作台的虚构 JSON 示例和空白面试档案模板 |
+| `docs/`、`tests/` | 使用说明和回归检查 |
+
 ## 岗位简历与面试反馈
 
 支持一个公开默认简历，以及每个岗位独立的简历版本。共用项目事实 ID，记录 JD 要求、选材和改写理由；导出 HTML/PDF，冻结每次实际投递的文件，并把面试反馈转为可审阅的修改提案。

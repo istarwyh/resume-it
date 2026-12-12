@@ -1,0 +1,124 @@
+<p class="resume-back"><a href="{{ caseUrl }}?tab=resume">返回待提交简历</a></p>
+<div class="layout">
+  <section class="panel">
+    <h2>制作岗位简历</h2>
+    {% if record.resumeError %}<p class="error">{{ record.resumeError }}</p>{% endif %}
+    {% if record.resume and record.resume.ref.alias != 'local' %}
+      <p>已关联 {{ record.resume.v.id }}（{{ record.resume.ref.alias }}）</p>
+    {% endif %}
+    {% set editable = record.resume and record.resume.ref.alias == 'local' %}
+    <form data-api="{{ api }}/resume" data-method="PUT" data-draft
+      data-requirements="{{ record.resume.t.requirements | json if editable else '[]' }}"
+      data-mappings="{{ record.resume.v.requirementMapping | json if editable else '[]' }}">
+      <input type="hidden" name="revision" value="{{ record.revision }}">
+      <input type="hidden" name="variantDigest" value="{{ record.resume.digest if editable else '' }}">
+      <div class="fields two">
+        <label>简历语言<select name="locale"><option value="zh" {% if editable and record.resume.v.locale == 'zh' %}selected{% endif %}>中文</option><option value="en" {% if editable and record.resume.v.locale == 'en' %}selected{% endif %}>英文</option></select></label>
+        <label>JD 来源链接<input name="sourceUrl" type="url" value="{{ record.resume.t.sourceUrl if editable else '' }}"></label>
+      </div>
+      <fieldset><legend>选择项目证据</legend>
+        <div class="projects" data-projects>
+        {% for project in catalog %}
+          <label><input type="checkbox" name="projectIds" value="{{ project.id }}" {% if project.id in record.projectIds %}checked{% endif %}>{{ project.name }}</label>
+        {% endfor %}
+        </div>
+      </fieldset>
+      <label>选材理由<textarea name="reason" rows="3" required>{{ record.resume.v.reason if editable else '' }}</textarea></label>
+      <details><summary>岗位要求与证据对照</summary><div data-requirement-list></div><button type="button" data-add-requirement>添加要求</button></details>
+      <button class="primary">保存岗位版本</button>
+      <div data-result aria-live="polite"></div>
+    </form>
+    <details>
+      <summary>简历准备笔记</summary>
+      <form data-api="{{ api }}" data-method="PATCH" data-stay>
+        <input type="hidden" name="revision" value="{{ record.revision }}">
+        <label for="resume-notes">简历笔记</label>
+        <textarea id="resume-notes" name="resumeNotes" rows="5" data-markdown>{{ record.resumeNotes }}</textarea>
+        <button>保存笔记</button><div data-result aria-live="polite"></div>
+      </form>
+    </details>
+  </section>
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>审阅与导出</h2>
+      {% if editable %}
+        {% if record.resume.stale %}
+          <p class="error">简历事实或 JD 已变更，请先核对选材并刷新。</p>
+          <form data-api="{{ api }}/resume/actions">
+            <input type="hidden" name="action" value="refresh">
+            <input type="hidden" name="variantDigest" value="{{ record.resume.digest }}">
+            <label>刷新说明<input name="reason" required></label><button>刷新版本</button>
+            <div data-result aria-live="polite"></div>
+          </form>
+        {% else %}
+          {% if record.resume.reviewed %}
+            <p class="muted">已由 {{ record.resume.v.review.reviewer }} 审阅。</p>
+            <form data-api="{{ api }}/resume/actions" data-job>
+              <input type="hidden" name="variantDigest" value="{{ record.resume.digest }}">
+              <div class="actions"><button name="action" value="preview">生成预览</button><button class="primary" name="action" value="export">导出 PDF</button></div>
+              <div data-result aria-live="polite"></div>
+            </form>
+          {% else %}
+            <form data-api="{{ api }}/resume/actions" data-job>
+              <input type="hidden" name="variantDigest" value="{{ record.resume.digest }}">
+              <button name="action" value="preview">生成预览</button>
+              <div data-result aria-live="polite"></div>
+            </form>
+            <form data-api="{{ api }}/resume/actions">
+              <input type="hidden" name="action" value="review">
+              <input type="hidden" name="variantDigest" value="{{ record.resume.digest }}">
+              <label>审阅人<input name="reviewer" required></label><button>确认审阅</button>
+              <div data-result aria-live="polite"></div>
+            </form>
+          {% endif %}
+        {% endif %}
+      {% else %}
+        <p class="muted">保存本地岗位版本后可审阅和导出。</p>
+      {% endif %}
+      {% for job in record.jobs %}
+        {% if job.kind == 'resume' %}
+          <div class="job" data-job-status="{{ job.id }}" data-status="{{ job.status }}">
+            {% if job.status == 'done' %}
+              {% set exportPath = caseUrl + "/exports/" + job.result.exportId %}
+              <div class="actions"><a href="{{ exportPath }}/index{{ '-en' if job.result.locale == 'en' else '' }}.html" target="_blank" rel="noopener">打开预览</a>
+              {% if job.result.pdf %}<a href="{{ exportPath }}/resume.pdf" target="_blank" rel="noopener">打开 PDF</a>{% endif %}</div>
+              {% if job.result.pdf and editable and job.options.variantId == record.resume.v.id %}
+                <details><summary>记录已发送的 PDF</summary>
+                  <form data-api="{{ api }}/resume/actions" data-local-date="submittedAt">
+                    <input type="hidden" name="action" value="snapshot">
+                    <input type="hidden" name="exportId" value="{{ job.result.exportId }}">
+                    <label>实际发送时间<input name="submittedAt" type="datetime-local" required></label>
+                    <label>发送渠道<input name="channel" placeholder="例如 邮件" required></label>
+                    <button>记录实际投递</button><div data-result aria-live="polite"></div>
+                  </form>
+                </details>
+              {% endif %}
+            {% elif job.status == 'failed' %}<p class="error">{{ job.error }}</p>
+            {% else %}<p class="muted">PDF 或预览正在生成</p>{% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </section>
+    <section class="panel">
+      <h2>已有简历材料</h2>
+      <form data-upload="{{ api }}/assets">
+        <label>导入已发出的 PDF<input name="file" type="file" accept=".pdf,application/pdf" required></label>
+        <button>导入 PDF</button><div data-result aria-live="polite"></div>
+      </form>
+      {% for asset in record.assets %}{% if asset.kind == 'pdf' %}
+        <p><a href="{{ api }}/assets/{{ asset.id }}" target="_blank" rel="noopener">{{ asset.name }}</a></p>
+      {% endif %}{% endfor %}
+      {% for submission in record.submissions %}
+        <p><a href="{{ api }}/submissions/{{ submission.alias }}/{{ submission.id }}" target="_blank" rel="noopener">{{ submission.submittedAt }} · {{ submission.channel }}</a></p>
+      {% endfor %}
+      <details><summary>关联已有岗位版本</summary>
+        <form data-api="{{ api }}/resume" data-method="PUT" data-attach>
+          <input type="hidden" name="revision" value="{{ record.revision }}">
+          <label>工作台<select name="alias">{% for alias in aliases %}<option>{{ alias }}</option>{% endfor %}</select></label>
+          <label>版本 ID<input name="id" required></label>
+          <button>关联岗位版本</button><div data-result aria-live="polite"></div>
+        </form>
+      </details>
+    </section>
+  </aside>
+</div>

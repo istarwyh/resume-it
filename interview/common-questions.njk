@@ -1,0 +1,18 @@
+<section class="panel" id="role-questions">
+  <h2>岗位常见问题</h2>
+  {% if record.commonQuestions %}
+    <div class="prose preparation-reading" data-question-reading>{{ record.commonQuestions | preparedMarkdown | safe }}</div>
+  {% else %}
+    <p class="muted">收集公开面经和岗位相关问法，注明来源与适用范围。</p>
+  {% endif %}
+  <details>
+    <summary>编辑常见问题</summary>
+    <form data-api="{{ api }}" data-method="PATCH">
+      <input type="hidden" name="revision" value="{{ record.revision }}">
+      <label for="common-questions">常见问题与来源（Markdown）</label>
+      <textarea id="common-questions" name="commonQuestions" rows="8">{{ record.commonQuestions }}</textarea>
+      <button>保存常见问题</button>
+      <div data-result aria-live="polite"></div>
+    </form>
+  </details>
+</section>

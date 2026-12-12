@@ -1,0 +1,52 @@
+<section class="panel resume-document">
+  <div class="section-heading">
+    <div>
+      <h2>待提交简历</h2>
+      {% if preparedDocument %}<p class="muted">{{ preparedDocument.name }}</p>{% endif %}
+    </div>
+    {% if preparedDocument %}
+      <a class="button" href="{{ preparedDocument.url }}" target="_blank" rel="noopener">打开原始 PDF</a>
+    {% endif %}
+  </div>
+  {% if preparedError %}<p class="error">{{ preparedError }}</p>{% endif %}
+  {% if preparedDocument %}
+    {% if preparedDocument.pages.length %}
+      <div class="resume-pages">
+        {% for page in preparedDocument.pages %}
+          <img src="{{ preparedDocument.url }}/pages/{{ page }}" alt="待提交简历第 {{ page }} 页" {% if not loop.first %}loading="lazy"{% endif %}>
+        {% endfor %}
+      </div>
+    {% else %}
+      <iframe class="resume-preview" title="待提交简历" src="{{ preparedDocument.url }}"></iframe>
+    {% endif %}
+  {% else %}
+    <p class="muted">导入完整的待提交 PDF，或选择已生成的版本。</p>
+  {% endif %}
+  <details {% if not preparedDocument %}open{% endif %}>
+    <summary>{% if preparedDocument %}更换待提交简历{% else %}选择待提交简历{% endif %}</summary>
+    <div class="resume-controls">
+      <form data-upload="{{ api }}/assets" data-prepared-upload="{{ api }}/prepared-resume">
+        <input type="hidden" name="revision" value="{{ record.revision }}">
+        <label>待提交 PDF<input name="file" type="file" accept=".pdf,application/pdf" required></label>
+        <button>导入并预览</button>
+        <div data-result aria-live="polite"></div>
+      </form>
+      <form data-api="{{ api }}/prepared-resume" data-method="PUT" data-selection>
+        <input type="hidden" name="revision" value="{{ record.revision }}">
+        <label for="prepared-selection">已有 PDF</label>
+        <select id="prepared-selection" name="selection" required>
+          <option value="">选择已有文件或导出</option>
+          {% for asset in record.assets %}{% if asset.kind == 'pdf' %}
+            <option value="{{ {kind:'asset',id:asset.id} | json }}" {% if record.preparedResume.id == asset.id %}selected{% endif %}>{{ asset.name }}</option>
+          {% endif %}{% endfor %}
+          {% for job in record.jobs %}{% if job.kind == 'resume' and job.status == 'done' and job.result.pdf %}
+            <option value="{{ {kind:'export',id:job.result.exportId} | json }}" {% if record.preparedResume.id == job.result.exportId %}selected{% endif %}>{{ job.updatedAt | replace("T", " ") | truncate(16, true, "") }} · 导出的 {{ '英文' if job.result.locale == 'en' else '中文' }}简历</option>
+          {% endif %}{% endfor %}
+        </select>
+        <button>设为待提交</button>
+        <div data-result aria-live="polite"></div>
+      </form>
+      <a href="{{ caseUrl }}?tab=resume&manage=1">制作或管理简历</a>
+    </div>
+  </details>
+</section>

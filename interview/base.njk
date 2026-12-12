@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}面试驱动进步{% endblock %}</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a href="/" class="brand">面试驱动进步</a><a href="/" class="top-link">全部档案</a></div></header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>
