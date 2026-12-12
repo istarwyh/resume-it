@@ -46,8 +46,13 @@ async function main() {
     await page.waitForURL('**/cases/*');
 
     await page.getByLabel('JD 与招聘方补充信息').fill('负责工具调用链路和评测');
+    await page.getByLabel('背调与分析笔记').fill('## 岗位侧重点\n内部平台与工程可靠性。');
     await page.getByRole('button', { name: '保存岗位资料' }).click();
-    await page.getByText('已保存', { exact: true }).waitFor();
+    await page.getByRole('heading', { name: '岗位侧重点' }).waitFor();
+    await page.getByRole('link', { name: '简历准备', exact: true }).click();
+    await page.getByRole('heading', { name: '待提交简历' }).waitFor();
+    assert.equal(await page.getByRole('button', { name: '保存岗位版本' }).count(), 0);
+    await page.getByRole('link', { name: '制作或管理简历' }).click();
     await page.getByRole('checkbox').first().check();
     await page.getByLabel('选材理由').fill('用真实项目说明工具调用');
     await page.getByRole('button', { name: '保存岗位版本' }).click();
@@ -70,8 +75,31 @@ async function main() {
     await page.getByLabel('发送渠道').fill('邮件');
     await page.getByRole('button', { name: '记录实际投递' }).click();
     await page.getByRole('link', { name: /· 邮件$/ }).waitFor();
+    await page.getByRole('link', { name: '返回待提交简历' }).click();
+    const choice = page.getByLabel('已有 PDF', { exact: true });
+    const option = choice.locator('option').filter({ hasText: '导出的 中文简历' });
+    await option.waitFor({ state: 'attached' });
+    await choice.selectOption(await option.getAttribute('value'));
+    await page.getByRole('button', { name: '设为待提交' }).click();
+    const original = page.getByRole('link', { name: '打开原始 PDF' });
+    await original.waitFor();
+    const selectedPdf = await page.request.get(new URL(await original.getAttribute('href'), base).href);
+    assert.deepEqual(await selectedPdf.body(), await pdfResponse.body());
+    const firstPage = page.getByRole('img', { name: '待提交简历第 1 页' });
+    await firstPage.waitFor();
+    await page.waitForFunction(() => {
+      const image = document.querySelector('.resume-pages img');
+      return image?.complete && image.naturalWidth > 0;
+    });
 
     await page.getByRole('link', { name: '面试准备', exact: true }).click();
+    await page.getByText('编辑常见问题', { exact: true }).click();
+    await page.getByLabel('常见问题与来源（Markdown）').fill([
+      '### 1. 消息确认丢失时如何处理？', '', '给出跨进程的处理方式。', '',
+      '**追问**　为什么会重投？', '', '**准备材料**　相关岗位面经。'
+    ].join('\n'));
+    await page.getByRole('button', { name: '保存常见问题' }).click();
+    await page.locator('#role-questions .question-card summary').waitFor();
     await page.getByLabel('轮次名称', { exact: true }).fill('技术一面');
     await page.getByRole('button', { name: '添加轮次' }).click();
     const sent = page.getByLabel('当轮实际发出的简历');
@@ -84,6 +112,8 @@ async function main() {
     await page.getByRole('button', { name: '保存面试准备' }).click();
     await page.getByText('已保存', { exact: true }).waitFor();
     await page.getByRole('link', { name: '打开实际发出的简历' }).waitFor();
+    await page.getByRole('heading', { name: '个人经历深挖' }).waitFor();
+    assert.equal(await page.locator('#role-questions .question-card').count(), 1);
     await page.getByRole('link', { name: '面试反思', exact: true }).click();
     await page.getByLabel('本轮录音', { exact: true }).setInputFiles({
       name: 'round.wav', mimeType: 'audio/wav', buffer: recording()

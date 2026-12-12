@@ -12,9 +12,25 @@ PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium
 npm run interview
 ```
 
-PDF 导出使用 Playwright Chromium。已有 PDF 可直接导入，当轮可以关联该 PDF 或实际发送后创建的投递快照。录音转写使用本机的 FFmpeg 和 `whisper-cli`。默认从 `~/.local/share/resume-it/models/ggml-tiny.bin` 读取多语言模型，也可用 `INTERVIEW_WHISPER_MODEL` 指定另一个本地模型的绝对路径。[模型说明](https://github.com/ggml-org/whisper.cpp/tree/master/models)
+PDF 导出使用 Playwright Chromium。安装 Poppler 后，待提交简历会直接按页显示在工作台中。原始 PDF 也可在浏览器打开。当轮可以关联实际发出的 PDF 或投递快照。录音转写使用本机的 FFmpeg 和 `whisper-cli`。默认从 `~/.local/share/resume-it/models/ggml-tiny.bin` 读取多语言模型，也可用 `INTERVIEW_WHISPER_MODEL` 指定另一个本地模型的绝对路径。[模型说明](https://github.com/ggml-org/whisper.cpp/tree/master/models)
 
-SQLite、附件和新建的岗位工作台保存在 `~/.local/share/resume-it/interviews/`。用 `INTERVIEW_HOME` 可指定另一个仓库外的目录。已有的简历工作台通过 `RESUME_WORKSPACE` 以 `existing` 别名关联，多个工作台可通过 `INTERVIEW_RESUME_WORKSPACES` 配置为别名到绝对路径的 JSON 对象。备份时先停服，再复制数据目录和所引用的外部工作台。
+## 本地资料目录
+
+每次接洽建立独立档案。同一公司的同一岗位可以有多次接洽，每份档案的 JD、轮次和笔记都独立保存。附件按 SHA-256 存放，内容相同的文件共用一份原件。重复导入到同一档案的同一位置时，原附件记录会被复用。原模板和 A4 排版可以在同一档案里并存。
+
+```text
+~/.local/share/resume-it/
+├── interviews/
+│   ├── interviews.sqlite    # 档案、轮次、笔记及附件引用
+│   ├── assets/
+│   │   ├── resumes/         # 导入的 PDF 原件
+│   │   └── recordings/      # 原始录音
+│   └── resume-workspace/    # 工作台生成的岗位版本、导出与投递快照
+├── workspaces/              # 独立维护的旧岗位工作台
+└── models/                  # 本地转写模型
+```
+
+用 `INTERVIEW_HOME` 可指定另一个仓库外的目录。已有的简历工作台通过 `RESUME_WORKSPACE` 以 `existing` 别名关联，多个工作台可通过 `INTERVIEW_RESUME_WORKSPACES` 配置为别名到绝对路径的 JSON 对象。备份时先停服，再复制整个 `interviews/` 和所引用的独立工作台。已有的平铺附件仍可读取，引用使用稳定的附件 ID。
 
 ## 导入旧档案
 
@@ -48,10 +64,9 @@ fi
 
 ## 使用档案
 
-有新一轮时，在同一份档案中追加模板里的「日期 · 轮次」一节。
-
-1. **简历准备。** 对照 JD 和招聘方补充的信息，记下最相关的项目和选材理由。发送简历后附上实际发出的版本。
-2. **面试准备。** 每轮挑几道值得练的问题，写明可以用哪个真实案例，以及自己还讲不清的一点。相似岗位有档案时，带上相关的真实问法和未完成的练习。
-3. **面试反思。** 选出值得回看的问答，写下当时怎么答、哪些回答可以复用、下一次具体练什么。把招聘方的反馈和自己的判断各自记下。
+1. **岗位资料。** 保存 JD、公司和业务背景、岗位侧重点、匹配证据及待核实信息。
+2. **简历准备。** 导入或选择拟提交的整份 PDF。需要选材、审阅或登记投递时，从「制作或管理简历」进入。
+3. **面试准备。** 在档案级收集岗位常见题和公开来源，再按轮次记录自己的项目深挖题。相似岗位有档案时，可把相关真实问法和未完成的练习带进本轮。
+4. **面试反思。** 选出值得回看的问答，写下当时怎么答、哪些回答可以复用、下一次具体练什么。把招聘方的反馈和自己的判断各自记下。
 
 有录音时，保留原文件，另存一份带时间戳的转写。把档案里的关键问答和结论标到对应的 `mm:ss` 或时间范围，方便回听。不确定的说话人或听不清的内容可以直接在转写里标注。只有面后速记时，在档案里注明来源即可。

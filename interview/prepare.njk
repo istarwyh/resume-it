@@ -1,10 +1,10 @@
-<section class="panel">
-  <h2>{{ round.name }} · 准备</h2>
+<section class="panel" id="project-questions">
+  <h2>个人经历深挖</h2>
   <a data-round-resume target="_blank" rel="noopener"
     {% if round.sentResume.kind == 'asset' %}href="{{ api }}/assets/{{ round.sentResume.id }}"
     {% elif round.sentResume.kind == 'submission' %}href="{{ api }}/submissions/{{ round.sentResume.alias }}/{{ round.sentResume.id }}"
     {% else %}hidden{% endif %}>打开实际发出的简历</a>
-  <div class="prose preparation-reading" data-preparation-reading {% if not round.preparation %}hidden{% endif %}>{{ round.preparation | preparedMarkdown | safe }}</div>
+  <div class="prose preparation-reading" data-preparation-reading data-question-reading {% if not round.preparation %}hidden{% endif %}>{{ round.preparation | preparedMarkdown | safe }}</div>
   <details class="preparation-editor" data-preparation-editor {% if not round.preparation %}open{% endif %}>
   <summary>编辑准备笔记</summary>
   <form data-api="{{ api }}/rounds/{{ round.id }}" data-method="PATCH" data-stay data-preparation-form>

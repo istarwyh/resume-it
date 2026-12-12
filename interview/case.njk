@@ -9,19 +9,28 @@
     <a class="button" href="{{ api }}/export.md">导出 Markdown</a>
   </div>
   <nav class="tabs" aria-label="档案视图">
+    <a href="{{ caseUrl }}?tab=role" {% if tab == 'role' %}aria-current="page"{% endif %}>岗位资料</a>
     <a href="{{ caseUrl }}?tab=resume" {% if tab == 'resume' %}aria-current="page"{% endif %}>简历准备</a>
     <a href="{{ caseUrl }}?tab=prepare{{ roundUrl }}" {% if tab == 'prepare' %}aria-current="page"{% endif %}>面试准备</a>
     <a href="{{ caseUrl }}?tab=reflect{{ roundUrl }}" {% if tab == 'reflect' %}aria-current="page"{% endif %}>面试反思</a>
   </nav>
-  {% if tab == 'resume' %}
-    {% include "resume.njk" %}
+  {% if tab == 'role' %}
+    {% include "role.njk" %}
+  {% elif tab == 'resume' %}
+    {% if manageResume %}{% include "resume.njk" %}{% else %}{% include "resume-document.njk" %}{% endif %}
   {% else %}
+    {% if tab == 'prepare' and round %}
+      <nav class="prepare-sections" aria-label="面试准备内容">
+        <a href="#role-questions">岗位常见问题</a><a href="#project-questions">个人经历深挖</a>
+      </nav>
+    {% endif %}
     <div class="layout reverse">
       <div>
+        {% if tab == 'prepare' %}{% include "common-questions.njk" %}{% endif %}
         {% if round %}
           {% if tab == 'prepare' %}{% include "prepare.njk" %}{% else %}{% include "reflect.njk" %}{% endif %}
         {% else %}
-          <p class="empty">创建一个轮次，开始记录这次面试的准备或反思。</p>
+          <p class="empty">{% if tab == 'prepare' %}添加一个轮次，即可记录本轮的项目深挖题。{% else %}添加一个轮次，即可记录面试反思。{% endif %}</p>
         {% endif %}
       </div>
       <aside class="panel sidebar">

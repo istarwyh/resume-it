@@ -1,0 +1,35 @@
+<div class="layout">
+  <section class="panel">
+    <h2>岗位背调与分析</h2>
+    {% if record.roleResearch %}
+      <div class="prose preparation-reading">{{ record.roleResearch | preparedMarkdown | safe }}</div>
+    {% else %}
+      <p class="muted">还没有背调笔记。可以记录公司业务、岗位侧重点、匹配证据与待确认信息。</p>
+    {% endif %}
+    <details {% if not record.roleResearch and not record.jd %}open{% endif %}>
+      <summary>编辑岗位资料</summary>
+      <form data-api="{{ api }}" data-method="PATCH">
+        <input type="hidden" name="revision" value="{{ record.revision }}">
+        <div class="fields two">
+          <label>公司<input name="company" value="{{ record.company }}" required></label>
+          <label>岗位<input name="role" value="{{ record.role }}" required></label>
+        </div>
+        <label>标签<input name="tags" value="{{ record.tags }}"></label>
+        <label for="role-jd">JD 与招聘方补充信息</label>
+        <textarea id="role-jd" name="jd" rows="7">{{ record.jd }}</textarea>
+        <label for="role-research">背调与分析笔记</label>
+        <textarea id="role-research" name="roleResearch" rows="8">{{ record.roleResearch }}</textarea>
+        <button class="primary">保存岗位资料</button>
+        <div data-result aria-live="polite"></div>
+      </form>
+    </details>
+    {% if record.importedMarkdown %}
+      <details><summary>查看导入原文</summary><div class="prose">{{ record.importedMarkdown | preparedMarkdown | safe }}</div></details>
+    {% endif %}
+  </section>
+  <aside class="panel sidebar">
+    <h2>招聘 JD</h2>
+    {% if record.jd %}<div class="role-jd">{{ record.jd }}</div>
+    {% else %}<p class="muted">还没有保存 JD。</p>{% endif %}
+  </aside>
+</div>

@@ -162,6 +162,7 @@ for (const form of document.querySelectorAll('[data-api]')) {
     const body = Object.fromEntries(data);
     if ('revision' in body) body.revision = Number(body.revision);
     if ('sentResume' in body) body.sentResume = body.sentResume ? JSON.parse(body.sentResume) : null;
+    if (form.hasAttribute('data-selection')) body.selection = JSON.parse(body.selection);
     if (form.hasAttribute('data-import')) {
       body.markdown = await body.file.text();
       delete body.file;
@@ -230,7 +231,14 @@ for (const form of document.querySelectorAll('[data-upload]')) {
     if (!file || !file.size) throw new Error('请选择一个非空文件');
     const query = new URLSearchParams({ name: file.name });
     if (form.dataset.round) query.set('roundId', form.dataset.round);
-    await request(form.dataset.upload + '?' + query, 'POST', file, 'application/octet-stream');
+    const asset = await request(form.dataset.upload + '?' + query, 'POST', file, 'application/octet-stream');
+    if (form.dataset.preparedUpload) {
+      await request(form.dataset.preparedUpload, 'PUT', {
+        revision: Number(form.elements.revision.value), selection: { kind: 'asset', id: asset.id }
+      });
+      location.reload();
+      return;
+    }
     status(output, '已导入');
     reloadLink(output, '查看附件');
   });
@@ -264,7 +272,7 @@ function formatQuestionCards(reading) {
     if (check?.matches('p') && check.firstElementChild?.textContent === '过关标准') content.append(check);
   }
 }
-formatQuestionCards(document.querySelector('[data-preparation-reading]'));
+document.querySelectorAll('[data-question-reading]').forEach(formatQuestionCards);
 
 async function showJob(target, job) {
   status(target, job.status === 'queued' ? '已排队' : job.status === 'running' ? '正在处理…' : '');

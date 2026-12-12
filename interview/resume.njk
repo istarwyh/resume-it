@@ -1,23 +1,7 @@
+<p class="resume-back"><a href="{{ caseUrl }}?tab=resume">返回待提交简历</a></p>
 <div class="layout">
   <section class="panel">
-    <h2>岗位与简历资料</h2>
-    <form data-api="{{ api }}" data-method="PATCH" data-stay>
-      <input type="hidden" name="revision" value="{{ record.revision }}">
-      <div class="fields two">
-        <label>公司<input name="company" value="{{ record.company }}" required></label>
-        <label>岗位<input name="role" value="{{ record.role }}" required></label>
-      </div>
-      <label>标签<input name="tags" value="{{ record.tags }}"></label>
-      <label>JD 与招聘方补充信息<textarea name="jd" rows="7">{{ record.jd }}</textarea></label>
-      <label>简历准备笔记<textarea name="resumeNotes" rows="5" data-markdown>{{ record.resumeNotes }}</textarea></label>
-      <button>保存岗位资料</button>
-      <div data-result aria-live="polite"></div>
-    </form>
-    {% if record.importedMarkdown %}
-      <details><summary>查看导入原文</summary><div class="prose">{{ record.importedMarkdown | preparedMarkdown | safe }}</div></details>
-    {% endif %}
-    <div class="divider"></div>
-    <h2>岗位简历</h2>
+    <h2>制作岗位简历</h2>
     {% if record.resumeError %}<p class="error">{{ record.resumeError }}</p>{% endif %}
     {% if record.resume and record.resume.ref.alias != 'local' %}
       <p>已关联 {{ record.resume.v.id }}（{{ record.resume.ref.alias }}）</p>
@@ -44,6 +28,15 @@
       <button class="primary">保存岗位版本</button>
       <div data-result aria-live="polite"></div>
     </form>
+    <details>
+      <summary>简历准备笔记</summary>
+      <form data-api="{{ api }}" data-method="PATCH" data-stay>
+        <input type="hidden" name="revision" value="{{ record.revision }}">
+        <label for="resume-notes">简历笔记</label>
+        <textarea id="resume-notes" name="resumeNotes" rows="5" data-markdown>{{ record.resumeNotes }}</textarea>
+        <button>保存笔记</button><div data-result aria-live="polite"></div>
+      </form>
+    </details>
   </section>
   <aside class="sidebar">
     <section class="panel">
